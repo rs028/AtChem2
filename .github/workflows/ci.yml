@@ -156,9 +156,9 @@ jobs:
 
       # TEMPORARY DIAGNOSTICS: where do the maths symbols come from?
       - name: Inspect linked libraries (diagnostic)
-        if: runner.os == 'macOS'
+        #if: runner.os == 'macOS'
         run: |
-          for f in atchem2 cvode/lib/libsundials_cvode.dylib openlibm/libopenlibm.4.dylib model/shared/mechanism.so; do
+          for f in atchem2 cvode/lib/libsundials_cvode.dylib openlibm/libopenlibm.4.dylib model/sharedlib/mechanism.so; do
             printf '%s: ' "$f"; otool -tv "$f" | grep -cE '\b(fmadd|fmsub|fnmadd|fnmsub|fmla|fmls)\b' || true
           done
           # echo "::group::otool -L atchem2"
