@@ -85,6 +85,7 @@ CVODE_VERSION=$(grep cvodelib_VERSION CMakeLists.txt | cut -d '"' -f2)
 mkdir build/ && cd build/
 cmake -DCMAKE_INSTALL_PREFIX="$DEP_DIR/cvode" \
       -DCMAKE_C_COMPILER:FILEPATH=gcc \
+      -DCMAKE_C_FLAGS="-ffp-contract=off"
       -DCMAKE_Fortran_COMPILER=$FORT_COMP \
       -DUSE_GENERIC_MATH:BOOL=OFF \
       -DCMAKE_SHARED_LINKER_FLAGS="-L$OPENLIBM_DIR -lopenlibm" \

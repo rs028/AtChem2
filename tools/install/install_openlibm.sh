@@ -54,7 +54,7 @@ rm -f "$OPENLIBM_ARCHIVE"
 # compile and install
 mv "openlibm-${OPENLIBM_VERSION}" openlibm
 cd openlibm
-make -j4
+make -j4 CC="cc -ffp-contract=off"
 if [ $? -ne 0 ] ; then
     printf "\n[openlibm] make --> FAIL\n"
     exit 1
